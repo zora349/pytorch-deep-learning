@@ -62,3 +62,4 @@ This experiment demonstrates a complete and healthy CNN training pipeline on CIF
 The model converges stably and reaches reasonable performance for a shallow CNN.
 Further improvements can be achieved by deeper architectures (e.g., ResNet) or longer training.
 
+- See `EXPERIMENTS.md` for training logs and results.

@@ -111,3 +111,78 @@ Head:
 - Experiment with stronger data augmentation
 - Improve generalization via regularization or training schedule tuning
 
+
+
+## Experiment: ResNet9 on CIFAR-10 (WSL / Linux)
+
+**Date**: 2026-01-07
+**Goal**: Solidify the ResNet project and complete a clean, reproducible training loop (train/val/test separation + early stopping) under Linux/WSL.
+
+---
+
+### Environment
+
+* OS: WSL (Linux)
+* Python: >= 3.9
+* Framework: PyTorch
+* Execution: `python main.py`
+
+---
+
+### Dataset
+
+* Dataset: CIFAR-10
+* Train/Val split: 80% / 20%
+* Split method: `torch.utils.data.random_split`
+* Seed: `SEED = 42`
+* Test set: official CIFAR-10 test split (no leakage)
+
+---
+
+### Model
+
+* Architecture: ResNet9 (CIFAR-style)
+* Base width: 16
+* Stem: 3x3 Conv, stride=1, no maxpool
+* Head: Global Average Pooling + Linear
+
+---
+
+### Training Setup
+
+* Batch size: 128
+* Learning rate: 1e-2
+* Optimizer: SGD / Adam (as configured)
+* Loss: CrossEntropyLoss
+* Epochs (max): 10
+* Early stopping:
+
+  * Monitor: `val_loss`
+  * Patience: 3
+
+---
+
+### Training Behavior
+
+* Best validation epoch: 5 (0-based index)
+* Overfitting signal observed after epoch ~6–7
+* Early stopping triggered at epoch 9
+
+---
+
+### Final Results
+
+* Final Test Loss: **0.7551**
+* Final Test Accuracy: **0.7356**
+
+> Note: Test set evaluated **once**, after loading best model checkpoint.
+
+---
+
+### Notes
+
+* train / val / test fully separated
+* Validation currently uses training transforms (known limitation, accepted)
+* Result considered stable and acceptable for baseline
+* This experiment serves as the **baseline engineering template** for future CNN projects
+
